@@ -56,6 +56,14 @@ class AttributeTest < ActiveSupport::TestCase
     assert_equal %w{id a}, Domain::Attribute.from_model(Domain.new, Foo).map(&:name)
   end
 
+  test "from_model should use the sort and prepend_primary options of the domain" do
+    create_model "Foo"
+    add_column :foos, :a, :string
+
+    assert_equal %w{id a}, Domain::Attribute.from_model(Domain.new([], :sort => false), Foo).map(&:name)
+    assert_equal %w{id a}, Domain::Attribute.from_model(Domain.new([], :prepend_primary => true), Foo).map(&:name)
+  end
+
   test "spaceship should sort attributes by name" do
     create_model "Foo", :a => :string, :b => :string, :c => :string
     a = create_attribute(Foo, "a")
@@ -83,6 +91,12 @@ class AttributeTest < ActiveSupport::TestCase
       end
     end
     assert_equal :real, create_attribute(Foo, "a").type
+  end
+
+  test "type should return native type if the domain has the native_types option" do
+    create_model "Foo", :a => :binary
+    domain = Domain.new([], :native_types => true)
+    assert_equal :blob, Domain::Attribute.new(domain, Foo, Foo.columns_hash["a"]).type
   end
 
   # Attribute properties =====================================================

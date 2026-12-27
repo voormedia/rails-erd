@@ -178,6 +178,9 @@ module RailsERD
     # Options that should be converted to symbols
     SYMBOL_OPTIONS = %i[generator mermaid_style filetype notation orientation].freeze
 
+    # Options that should be converted to booleans
+    BOOLEAN_OPTIONS = %i[sort prepend_primary table_names native_types].freeze
+
     class << self
       def start
         path = Choice.rest.first || Dir.pwd
@@ -189,6 +192,8 @@ module RailsERD
             opts[key_sym] = value.split(",").map(&:to_s)
           elsif SYMBOL_OPTIONS.include?(key_sym) && value.is_a?(String)
             opts[key_sym] = value.to_sym
+          elsif BOOLEAN_OPTIONS.include?(key_sym)
+            opts[key_sym] = !%w[false no].include?(value)
           else
             opts[key_sym] = value
           end

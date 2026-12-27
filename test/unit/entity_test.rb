@@ -271,6 +271,12 @@ class EntityTest < ActiveSupport::TestCase
     assert_nil create_entity(Foo).namespace
   end
 
+  test "label should return table name if the domain has the table_names option" do
+    create_model "Foo"
+    assert_equal "foos", Domain::Entity.new(Domain.new([], :table_names => true), "Foo", Foo).label
+    assert_equal "Foo", Domain::Entity.new(Domain.new, "Foo", Foo).label
+  end
+
   test "namespace returns appropriate modules" do
     entity = Domain::Entity.new(Domain.new, "Foo::Bar::Qux")
     assert_equal "Foo::Bar", entity.namespace
