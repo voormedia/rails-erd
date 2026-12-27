@@ -11,9 +11,9 @@ module RailsERD
       class << self
         def from_model(domain, model) # @private :nodoc:
           attributes = model.columns.collect { |column| new(domain, model, column) }
-          attributes.sort! if RailsERD.options[:sort]
+          attributes.sort! if domain.options[:sort]
 
-          if RailsERD.options[:prepend_primary]
+          if domain.options[:prepend_primary]
             attributes = prepend_primary(model, attributes)
           end
 
@@ -49,7 +49,7 @@ module RailsERD
       # The type of the attribute, equal to the Rails migration type. Can be any
       # of +:string+, +:integer+, +:boolean+, +:text+, etc.
       def type
-        !RailsERD.options[:native_types] and column.type or column.sql_type.downcase.to_sym
+        !@domain.options[:native_types] and column.type or column.sql_type.downcase.to_sym
       end
 
       # Returns +true+ if this attribute is a content column, that is, if it

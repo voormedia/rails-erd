@@ -72,4 +72,19 @@ class CLITest < ActiveSupport::TestCase
 
     assert_equal :pdf, captured_options[:filetype]
   end
+
+  test "CLI start should convert boolean options to booleans" do
+    Choice.stubs(:choices).returns({ "sort" => "false", "prepend_primary" => "true", "table_names" => "no", "native_types" => "yes" })
+    Choice.stubs(:rest).returns([])
+
+    captured_options = nil
+    RailsERD::CLI.stubs(:new).with do |path, options|
+      captured_options = options
+      true
+    end.returns(stub(start: nil))
+
+    RailsERD::CLI.start
+
+    assert_equal({ sort: false, prepend_primary: true, table_names: false, native_types: true }, captured_options)
+  end
 end

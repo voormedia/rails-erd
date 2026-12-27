@@ -1,6 +1,9 @@
 Unreleased
 ----------
 
+### Bug Fixes
+* Fix `erd --sort`, `--prepend_primary`, `--table_names` and `--native_types` having no effect: the domain model read these options from `RailsERD.options` only, and `false` was treated as a true value (#286, #492)
+
 2.2.0
 -----
 
